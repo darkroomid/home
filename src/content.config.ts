@@ -23,10 +23,12 @@ const otherPages = defineCollection({
 //   - media rights gate               -> enforced below via superRefine
 //   - schema_type                     -> feeds the Article JSON-LD in ArticleLayout.astro
 //
-// contentCluster stays a free-form string (not z.enum) even though the 3 confirmed
-// clusters are known (Gear Reviews & Buying Guides / Tutorials & Techniques /
-// Editing & Post-Processing) — tighten to z.enum([...]) once real content is flowing,
-// so a typo can't silently create a 4th cluster.
+const contentClusters = [
+	"Gear Reviews & Buying Guides",
+	"Tutorials & Techniques",
+	"Editing & Post-Processing",
+] as const;
+
 const articles = defineCollection({
 	loader: glob({
 		pattern: "**/[^_]*.{md,mdx}",
@@ -40,7 +42,7 @@ const articles = defineCollection({
 				pubDate: z.coerce.date(),
 				updatedDate: z.coerce.date().optional(),
 				targetKeyword: z.string().min(1),
-				contentCluster: z.string().min(1),
+				contentCluster: z.enum(contentClusters),
 				schemaType: z.enum(["Article", "FAQPage"]).default("Article"),
 				author: z.string().default("Andrea Ross"),
 				// Cosmetic hero/card image (site chrome, not "content"). A real local
