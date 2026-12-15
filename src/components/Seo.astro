@@ -28,12 +28,7 @@ const optimizedImage = await getImage({
 });
 const imageUrl = new URL(optimizedImage.src, Astro.site).toString();
 
-// Every page previously rendered <title> as the bare page title with no site-name
-// suffix at all (e.g. the About page's tab/SERP title was literally "About",
-// Journal was literally "Journal") — no consistent brand signal in search
-// results, browser tabs, or bookmarks. Appending the site name fixes that, while
-// avoiding a doubled-up "Darkroom.id · Darkroom.id" on the homepage, whose title
-// already *is* the site name.
+// Append the site name, except on the homepage whose title already is the site name.
 const brandedTitle = title.trim() === siteData.title.trim() ? title : `${title} · ${siteData.title}`;
 ---
 

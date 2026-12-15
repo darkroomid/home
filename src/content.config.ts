@@ -17,8 +17,7 @@ const otherPages = defineCollection({
 });
 
 // Article Content Model — PRD/TRD (gap assessment, GAP-ASSESSMENT-home.md).
-// This is the build-time enforcement layer for the AdSense content requirements
-// this site previously had no mechanism to satisfy at all:
+// Build-time enforcement of the AdSense content requirements:
 //   - word_count / thin-content bar   -> checked by scripts/check-content.mjs
 //   - media rights gate               -> enforced below via superRefine
 //   - schema_type                     -> feeds the Article JSON-LD in ArticleLayout.astro

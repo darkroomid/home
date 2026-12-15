@@ -18,10 +18,7 @@ const THUMB_WIDTH = 480;
 // eagerly with LCP priority; everything else is lazy.
 const EAGER_COUNT = 6;
 
-// Lightbox "full view" is capped too — the original camera files (up to 7.6MB,
-// 7000px+) are serving as the enlarged view otherwise, which is a lot to
-// download for a click-triggered viewer with no real visual benefit past ~2000px
-// on a screen.
+// Cap the lightbox at 2000px. Camera originals are up to 7000px and 7.6 MB.
 const lightboxImages = await Promise.all(
 	images.map((image) =>
 		getImage({ src: image.src, width: 2000, format: 'webp', quality: 82 }),

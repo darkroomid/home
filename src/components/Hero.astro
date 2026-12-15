@@ -12,11 +12,8 @@ import Button from "@components/Button.astro";
 // images
 import heroImage from "@images/plane.jpg";
 
-// Both breakpoints previously rendered as separate <Image> tags with only CSS
-// `hidden`/`sm:hidden` toggling visibility — that doesn't stop the browser from
-// requesting both, so every visitor downloaded two multi-megabyte hero images
-// instead of one. A <picture> with a media-conditioned <source> means only the
-// variant that actually matches loads.
+// <picture> with a media <source> downloads only the matching variant.
+// CSS-hidden <img> tags would download both.
 const desktopHero = await getImage({ src: heroImage, height: 1400, format: "webp", quality: 80 });
 const mobileHero = await getImage({ src: heroImage, width: 1200, format: "webp", quality: 80 });
 ---

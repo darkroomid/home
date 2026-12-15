@@ -16,10 +16,7 @@ const siteData: SiteDataProps = {
 	name: "Darkroom.id",
 	// Your website's title and description (meta fields)
 	title: "Darkroom.id",
-	// This is the homepage's meta description — was just the tagline ("Just Room
-	// without Light"), which reads well as a hero headline but tells a search
-	// engine nothing about what the site actually offers. Kept the tagline as
-	// on-page copy (see Hero.astro) and made this actually descriptive instead.
+	// Homepage meta description. Keep it descriptive; the tagline lives in Hero.astro.
 	description:
 		"Original analog and digital photography, gear reviews, and editing tutorials from darkroom.id.",
 	useViewTransitions: true,
