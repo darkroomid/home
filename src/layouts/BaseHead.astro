@@ -25,20 +25,7 @@ import PlayfairDisplayVariable from "@fontsource-variable/playfair-display/files
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<!--
-  Only preload fonts that are actually applied on every page:
-  - Work Sans Variable is the default body font (--font-sans, set globally).
-  - Playfair Display Variable is font-heading-1 (h1/h2/nav/buttons/logo — used everywhere).
-  Raleway (font-heading-2 / .h3) and Cinzel Decorative (font-decorative) were being
-  preloaded here too, but neither is applied on most pages — Raleway only renders
-  where a .h3 element exists (currently just the homepage), and Cinzel Decorative
-  isn't applied anywhere in the current markup at all. Preloading a resource that
-  then isn't used within the load event is exactly what triggers the browser's
-  "was preloaded ... but not used" console warning — removing the blanket preload
-  fixes that; both fonts still load normally via @font-face (fonts.css) wherever
-  their class is actually used, just without the forced-priority fetch on pages
-  that don't need them.
--->
+<!-- Preload only the two fonts every page renders: body (Work Sans) and headings (Playfair). -->
 <link rel="preload" href={WorkSansVariable} as="font" type="font/woff2" crossorigin="anonymous" />
 <link
 	rel="preload"

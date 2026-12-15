@@ -5,9 +5,6 @@ import { Icon } from "astro-icon/components";
 import FooterLink from "@components/FooterLink.astro";
 import SiteLogo from "@components/SiteLogo.astro";
 
-// data
-// import siteData from "@config/siteData";
-
 const today = new Date();
 ---
 
@@ -56,13 +53,7 @@ const today = new Date();
 
 		<!-- copyright -->
 		<div class="mt-4 mb-2 text-center text-sm opacity-80">
-			&copy; {today.getFullYear()} a theme by <a
-				href="https://darkroom.id"
-				class="hover:text-primary-600 transition"
-				target="_blank"
-				rel="noopener">Darkroom.Id</a
-			>
-			<!-- {siteData.name}. All rights reserved. -->
+			&copy; {today.getFullYear()} Darkroom.id. All rights reserved.
 		</div>
 	</div>
 </footer>
