@@ -23,15 +23,15 @@ const { cluster, articles } = Astro.props;
 ---
 
 <BaseLayout title={cluster} description={`Gear reviews, tutorials, and editing guides in the ${cluster} cluster on darkroom.id.`}>
-	<section class="site-container pt-24 pb-4 text-center md:pt-36">
+	<section class="site-container pt-24 pb-4 md:pt-36">
 		<h1 class="h1">{cluster}</h1>
-		<p class="description mx-auto mt-4 max-w-xl">
+		<p class="description mt-4 max-w-xl">
 			Articles from the Journal, filtered to this cluster.
 		</p>
 	</section>
 
 	<section class="site-container py-8 md:py-12">
-		{articles.length === 0 && <p class="description text-center">No articles in this cluster yet.</p>}
+		{articles.length === 0 && <p class="description">No articles in this cluster yet.</p>}
 		<div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
 			{
 				articles.map((article) => (
@@ -42,7 +42,7 @@ const { cluster, articles } = Astro.props;
 									src={article.data.heroImage}
 									alt={article.data.heroImageAlt ?? ""}
 									width={640}
-									class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+									class="h-full w-full object-cover transition-opacity duration-200 group-hover:opacity-90"
 								/>
 							</div>
 						)}

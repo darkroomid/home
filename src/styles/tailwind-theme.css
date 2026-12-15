@@ -53,7 +53,6 @@
 		"Arial", "sans-serif", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 	--font-sans: "Work Sans Variable", var(--font-fallback);
 	--font-heading-1: "Playfair Display Variable", var(--font-serif);
-	--font-heading-2: "Raleway Variable", var(--font-fallback);
 	--font-mono: "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New",
 		"monospace";
 }

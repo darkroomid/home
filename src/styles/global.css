@@ -44,11 +44,12 @@
 	}
 
 	.h2 {
-		@apply font-heading-1 text-2xl leading-tight tracking-wide uppercase md:text-[2.5rem] md:leading-tight;
+		@apply font-heading-1 text-2xl leading-tight font-medium md:text-3xl;
 	}
 
-	.h3 {
-		@apply font-heading-2 text-lg leading-tight font-medium tracking-widest uppercase md:text-2xl md:leading-tight;
+	/* Small sentence-case label for an article's cluster. */
+	.cluster-link {
+		@apply text-primary-700 hover:text-primary-800 text-sm underline-offset-4 hover:underline;
 	}
 
 	.description {
@@ -70,14 +71,9 @@
 	}
 
 	/* styles navbar links */
-	.nav__link--base {
-		@apply font-heading-1 px-4 py-2 tracking-wide uppercase transition duration-200 hover:opacity-80;
-	}
-
-  .nav__link--list {
-		@apply font-heading-1 px-4 py-2 tracking-wide uppercase transition duration-200 hover:opacity-80;
-    /* text-shadow: 1px 1px 2px #98571e ; */
-    /* font-weight: bold; */
+	.nav__link--base,
+	.nav__link--list {
+		@apply font-heading-1 px-4 py-2 transition duration-200 hover:opacity-80;
 	}
 }
 
