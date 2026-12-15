@@ -19,9 +19,9 @@ export class ImageStoreError extends Error {
 }
 
 /**
- * Import all images from /src directory
+ * Import all gallery images
  */
-const imageModules = import.meta.glob('/src/**/*.{jpg,jpeg,png,gif}', {
+const imageModules = import.meta.glob('/src/gallery/**/*.{jpg,jpeg,png,gif}', {
 	eager: true,
 });
 

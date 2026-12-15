@@ -1,12 +1,5 @@
 ---
-// Each content cluster gets a real, pre-rendered static page (not client-side
-// query-param filtering, which doesn't work on a static-output build).
-//
-// The route param is a clean ASCII slug (see src/utils/slug.ts), not the raw
-// cluster name with spaces/"&" — percent-encoding those in a dynamic route
-// segment proved unreliable across Astro dev/build (404s even when
-// getStaticPaths and the link agreed on the encoding). The slug sidesteps that
-// entirely; the pretty name is still used for display via props.
+// One static page per cluster, keyed by slugify(cluster). See src/utils/slug.ts.
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";

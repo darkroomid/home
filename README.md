@@ -23,8 +23,8 @@ touching the existing galleries:
   `disclosure.md`) using the site's existing dynamic-page mechanism — no new
   routing needed, they render at `/about`, `/privacy-policy`, `/contact`,
   `/disclosure` automatically.
-- `public/ads.txt`, `public/robots.txt` (the `public/` directory didn't exist
-  before this).
+- `public/robots.txt`. Add `public/ads.txt` once AdSense issues the real
+  publisher ID; a placeholder line must never ship.
 - Consent management (`src/components/ConsentScripts.astro` +
   `public/klaro-config.js`) — Klaro (self-hosted, MIT-licensed, IAB TCF
   v2.2-compatible) + Google Consent Mode v2 defaults, wired into `BaseHead.astro`.

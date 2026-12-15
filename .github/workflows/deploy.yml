@@ -18,9 +18,15 @@ jobs:
       - run: npm ci
       - run: npm run check-content
       - run: npm run build
+        env:
+          PUBLIC_GA_MEASUREMENT_ID: ${{ vars.PUBLIC_GA_MEASUREMENT_ID }}
+          PUBLIC_ADSENSE_PUBLISHER_ID: ${{ vars.PUBLIC_ADSENSE_PUBLISHER_ID }}
+          PUBLIC_ADSENSE_ENABLED: ${{ vars.PUBLIC_ADSENSE_ENABLED }}
+          PUBLIC_SEARCH_CONSOLE_VERIFICATION: ${{ vars.PUBLIC_SEARCH_CONSOLE_VERIFICATION }}
 
       # TODO: fill in repo secrets once the VPS/deploy details are settled:
-      #   VPS_HOST, VPS_USER, VPS_SSH_KEY, VPS_DEPLOY_PATH
+      #   VPS_HOST, VPS_USER, VPS_SSH_KEY, VPS_DEPLOY_PATH, VPS_KNOWN_HOSTS
+      # (VPS_KNOWN_HOSTS is the output of `ssh-keyscan <host>`, checked by hand once.)
       # The deploy key referenced here MUST be scoped to only the deploy path,
       # not full server access.
       - name: Deploy dist/ to VPS
@@ -28,6 +34,7 @@ jobs:
         run: |
           echo "${{ secrets.VPS_SSH_KEY }}" > deploy_key
           chmod 600 deploy_key
-          rsync -avz --delete -e "ssh -i deploy_key -o StrictHostKeyChecking=no" \
+          echo "${{ secrets.VPS_KNOWN_HOSTS }}" > known_hosts
+          rsync -avz --delete -e "ssh -i deploy_key -o UserKnownHostsFile=known_hosts -o StrictHostKeyChecking=yes" \
             ./dist/ "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:${{ secrets.VPS_DEPLOY_PATH }}"
-          rm -f deploy_key
+          rm -f deploy_key known_hosts

@@ -48,9 +48,7 @@ const articleSchema = {
 	},
 };
 
-// BreadcrumbList — supports Google's breadcrumb rich result and gives crawlers
-// an explicit sense of site hierarchy (Home > Journal > Cluster > Article),
-// which article pages had no structured signal for before.
+// BreadcrumbList for Google's breadcrumb rich result: Home > Journal > Cluster > Article.
 const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "";
 const breadcrumbSchema = {
 	"@context": "https://schema.org",

@@ -9,9 +9,7 @@ import LatestArticle from "@components/LatestArticle.astro";
 // data
 import siteData from "@config/siteData";
 
-// WebSite + Person structured data — there was no site-entity structured data
-// anywhere before this (only individual articles had schema.org markup), which
-// makes it harder for Google to understand what darkroom.id is and who runs it.
+// WebSite + Person structured data: what the site is and who runs it.
 const siteUrl = Astro.site?.toString() ?? "https://darkroom.id";
 const siteSchema = {
 	"@context": "https://schema.org",
@@ -22,7 +20,7 @@ const siteSchema = {
 		"@type": "Person",
 		name: siteData.author.name,
 		sameAs: [
-			`https://instagram.com/${siteData.author.twitter}`,
+			`https://instagram.com/${siteData.author.instagram}`,
 			`https://x.com/${siteData.author.twitter}`,
 		],
 	},
@@ -32,6 +30,6 @@ const siteSchema = {
 <BaseLayout title={siteData.title} description={siteData.description} navStartStyle="white">
     <Hero />
     <LatestArticle />
+	<script is:inline type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
 </BaseLayout>
 
-<script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />

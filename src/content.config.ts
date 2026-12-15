@@ -1,35 +1,6 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
-// Type-check frontmatter using a schema
-// gallery
-// const gallery = defineCollection({
-// 	// type: "content",
-// 	loader: glob({
-// 		pattern: "**/[^_]*.{md,mdx}",
-// 		base: "./src/data/gallery",
-// 	}),
-// 	schema: ({ image }) =>
-// 		z.object({
-// 			title: z.string(),
-// 			description: z.string(),
-// 			heroImage: image(),
-// 			clients: z.array(z.string()),
-// 			location: z.string(),
-// 			images: z.array(
-// 				z.array(image()).refine((arr) => [1, 2, 3].includes(arr.length), {
-// 					message: "Each sub-array must contain 1, 2, or 3 items",
-// 				}),
-// 			),
-// 			// Transform string to Date object
-// 			date: z.coerce.date(),
-// 			order: z.number(),
-// 			// will be excluded from build if draft is "true"
-// 			draft: z.boolean().optional(),
-// 		}),
-// });
-//
-
 // other pages
 const otherPages = defineCollection({
 	// type: "content",
@@ -46,16 +17,17 @@ const otherPages = defineCollection({
 });
 
 // Article Content Model — PRD/TRD (gap assessment, GAP-ASSESSMENT-home.md).
-// This is the build-time enforcement layer for the AdSense content requirements
-// this site previously had no mechanism to satisfy at all:
+// Build-time enforcement of the AdSense content requirements:
 //   - word_count / thin-content bar   -> checked by scripts/check-content.mjs
 //   - media rights gate               -> enforced below via superRefine
 //   - schema_type                     -> feeds the Article JSON-LD in ArticleLayout.astro
 //
-// contentCluster stays a free-form string (not z.enum) even though the 3 confirmed
-// clusters are known (Gear Reviews & Buying Guides / Tutorials & Techniques /
-// Editing & Post-Processing) — tighten to z.enum([...]) once real content is flowing,
-// so a typo can't silently create a 4th cluster.
+const contentClusters = [
+	"Gear Reviews & Buying Guides",
+	"Tutorials & Techniques",
+	"Editing & Post-Processing",
+] as const;
+
 const articles = defineCollection({
 	loader: glob({
 		pattern: "**/[^_]*.{md,mdx}",
@@ -69,7 +41,7 @@ const articles = defineCollection({
 				pubDate: z.coerce.date(),
 				updatedDate: z.coerce.date().optional(),
 				targetKeyword: z.string().min(1),
-				contentCluster: z.string().min(1),
+				contentCluster: z.enum(contentClusters),
 				schemaType: z.enum(["Article", "FAQPage"]).default("Article"),
 				author: z.string().default("Andrea Ross"),
 				// Cosmetic hero/card image (site chrome, not "content"). A real local
