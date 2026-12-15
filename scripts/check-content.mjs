@@ -48,7 +48,8 @@ function checkArticle(filename) {
 }
 
 function main() {
-	const files = readdirSync(ARTICLES_DIR).filter((f) => f.endsWith(".md") || f.endsWith(".mdx"));
+	// Recursive so Indonesian articles in src/articles/id/ are checked too.
+	const files = readdirSync(ARTICLES_DIR, { recursive: true }).filter((f) => f.endsWith(".md") || f.endsWith(".mdx"));
 	const results = files.map(checkArticle);
 
 	const published = results.filter((r) => !r.draft);

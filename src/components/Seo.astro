@@ -5,11 +5,13 @@ import { SEO } from "astro-seo";
 // component import
 import siteData from "@config/siteData";
 import defaultImage from "@images/plane.jpg";
+import { ogLocale, type Locale } from "@/i18n";
 
 interface BaseProps {
 	title: string;
 	description: string;
 	noindex?: boolean;
+	lang?: Locale;
 }
 
 interface GenProps extends BaseProps {
@@ -17,7 +19,7 @@ interface GenProps extends BaseProps {
 	image?: ImageMetadata;
 }
 
-const { title = "general", description, image, noindex = false } = Astro.props as GenProps;
+const { title = "general", description, image, noindex = false, lang = "en" } = Astro.props as GenProps;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const optimizedImage = await getImage({
@@ -46,6 +48,7 @@ const brandedTitle = title.trim() === siteData.title.trim() ? title : `${title} 
 		optional: {
 			description: description,
 			siteName: siteData.title,
+			locale: ogLocale[lang],
 		},
 		image: {
 			type: "image/webp",
