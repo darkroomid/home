@@ -53,6 +53,34 @@ npm run preview           # serve the production build locally
 npm run check-content    # content QA report
 ```
 
+## Photo pages and photo details
+
+Every photo in `src/gallery/gallery.yaml` gets its own page at
+`/photos/<file-name>`, with underscores turned into hyphens
+(`analog/angke_port.jpg` becomes `/photos/angke-port`). Two photos whose file
+names produce the same address fail the build.
+
+The page shows whatever is filled in under `meta`. Empty fields are hidden:
+
+```yaml
+  - path: analog/angke_port.jpg
+    meta:
+      title: Tired
+      description: Fishing boats packed into Muara Angke harbour at low tide.
+      camera: Pentax KM
+      lens: SMC Pentax-M 40mm f/2.8
+      film: Ilford HP5 Plus 400
+      location: Muara Angke, Jakarta
+      collections:
+        - black-and-white
+```
+
+A sentence or two of `description` matters most, because it becomes the page's
+search snippet and the lightbox caption. `film` and `location` also feed the
+page's structured data for Google Images.
+
+The journal has an RSS feed at `/rss.xml`.
+
 ## Adding a real article
 
 Copy `src/articles/_TEMPLATE.md` to a new filename (no leading underscore — files

@@ -95,9 +95,27 @@ function filterImagesByCollection(collection: string | undefined, images: Galler
 	return images;
 }
 
+/** "analog/cityscape_couple.jpg" -> "cityscape-couple" */
+export const slugForImagePath = (imagePath: string) =>
+	path.posix
+		.basename(imagePath, path.posix.extname(imagePath))
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-+|-+$/g, '');
+
 function validateGalleryData(gallery: GalleryData) {
 	const collectionIds = gallery.collections.map((col) => col.id).concat(builtInCollections);
+	const seenSlugs = new Map<string, string>();
 	for (const image of gallery.images) {
+		const slug = slugForImagePath(image.path);
+		const clash = seenSlugs.get(slug);
+		if (clash) {
+			throw new ImageStoreError(
+				`Photos ${clash} and ${image.path} both map to /photos/${slug}. Rename one file.`,
+			);
+		}
+		seenSlugs.set(slug, image.path);
+
 		const invalidCollections = image.meta.collections.filter((col) => !collectionIds.includes(col));
 		if (invalidCollections.length > 0) {
 			throw new ImageStoreError(
@@ -156,11 +174,14 @@ const createImageDataFor = (imagePath: string, img: GalleryImage): Image => {
 		throw new ImageStoreError(`Image not found: ${imagePath}`);
 	}
 
+	const { camera, lens, film, location } = img.meta;
 	return {
+		slug: slugForImagePath(img.path),
 		src: imageModule.default,
 		title: img.meta.title,
-		description: img.meta.description,
+		description: img.meta.description ?? '',
 		collections: img.meta.collections,
+		details: { camera, lens, film, location },
 	};
 };
 

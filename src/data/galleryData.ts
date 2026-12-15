@@ -46,6 +46,18 @@ export interface Meta {
 	title: string;
 	description: string;
 	collections: string[];
+	camera?: string;
+	lens?: string;
+	film?: string;
+	location?: string;
+}
+
+/** Optional per-photo details, shown on the photo page when filled in. */
+export interface PhotoDetails {
+	camera?: string;
+	lens?: string;
+	film?: string;
+	location?: string;
 }
 
 /**
@@ -76,10 +88,13 @@ export interface ImageExif {
  * @property {string[]} collections - Array of collection IDs the image belongs to
  */
 export interface Image {
+	/** URL segment for /photos/<slug>, derived from the file name. */
+	slug: string;
 	src: ImageMetadata;
 	title: string;
 	description: string;
 	collections: string[];
+	details: PhotoDetails;
 }
 
 /**
