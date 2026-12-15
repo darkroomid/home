@@ -8,10 +8,6 @@ export interface SiteDataProps {
 		email: string;
 		twitter: string; // used for twitter cards when sharing a blog post on twitter
 	};
-	defaultImage: {
-		src: string;
-		alt: string;
-	};
 }
 
 // Update this file with your site specific information
@@ -31,12 +27,6 @@ const siteData: SiteDataProps = {
 		name: "Andrea Ross",
 		email: "hi@darkroom.id",
 		twitter: "darkroomid__",
-	},
-
-	// default image for meta tags if the page doesn't have an image already
-	defaultImage: {
-		src: "/images/plane.jpg",
-		alt: "Darkroom Id",
 	},
 };
 
