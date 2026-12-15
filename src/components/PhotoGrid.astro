@@ -10,11 +10,9 @@ interface Props {
 
 const { images } = Astro.props;
 
-// Grid thumbnails are rendered at a fixed, grid-appropriate width — never the
-// camera-native resolution (previously up to 3600px/7.6MB per image, which is
-// what was blocking the whole grid from loading). The justified-layout math
-// still uses the image's real aspect ratio (image.src.width/height), it just no
-// longer determines the downloaded pixel size.
+// Never read image.src.width/height here. Any property read on an imported
+// image makes Astro copy the multi-megabyte original into dist/. The lightbox
+// variant below carries the same aspect ratio for the grid layout.
 const THUMB_WIDTH = 480;
 // Above-the-fold images (roughly the first row at common viewport widths) load
 // eagerly with LCP priority; everything else is lazy.
@@ -40,8 +38,8 @@ const lightboxImages = await Promise.all(
 				data-gallery="gallery1"
 				data-type="image"
 				data-glightbox={image.description ? `title: ${image.description}` : undefined}
-				data-nat-width={image.src.width}
-				data-nat-height={image.src.height}
+				data-nat-width={lightboxImages[i].attributes.width}
+				data-nat-height={lightboxImages[i].attributes.height}
 			>
 				<Image
 					src={image.src}
