@@ -7,9 +7,9 @@
 // stricter opt-in-by-default behavior globally is a strict superset of what's
 // legally required and removes an entire class of geo-detection bugs.
 
-const GA_MEASUREMENT_ID = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? "G-XXXXXXXXXX";
-const ADSENSE_PUBLISHER_ID = import.meta.env.PUBLIC_ADSENSE_PUBLISHER_ID ?? "ca-pub-xxxxxxxxxxxxxxxx";
-const ADSENSE_ENABLED = import.meta.env.PUBLIC_ADSENSE_ENABLED === "true";
+const GA_MEASUREMENT_ID = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const ADSENSE_PUBLISHER_ID = import.meta.env.PUBLIC_ADSENSE_PUBLISHER_ID;
+const ADSENSE_ENABLED = import.meta.env.PUBLIC_ADSENSE_ENABLED === "true" && Boolean(ADSENSE_PUBLISHER_ID);
 ---
 
 <!-- Google Consent Mode v2 defaults — MUST load before any other Google tag. -->
@@ -31,16 +31,22 @@ const ADSENSE_ENABLED = import.meta.env.PUBLIC_ADSENSE_ENABLED === "true";
 <script defer src="/klaro-config.js"></script>
 <script defer data-config="klaroConfig" src="https://cdn.kiprotect.com/klaro/v0.7/klaro.js"></script>
 
-<!-- GA4 — loads unconditionally per Google's own guidance; Consent Mode gates what it's allowed to store/send. -->
-<script defer async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>
-<script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
-	window.dataLayer = window.dataLayer || [];
-	function gtag() {
-		dataLayer.push(arguments);
-	}
-	gtag("js", new Date());
-	gtag("config", GA_MEASUREMENT_ID);
-</script>
+<!-- GA4 renders only when an ID is configured. Consent Mode gates what it may store or send. -->
+{
+	GA_MEASUREMENT_ID && (
+		<>
+			<script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} />
+			<script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
+				window.dataLayer = window.dataLayer || [];
+				function gtag() {
+					dataLayer.push(arguments);
+				}
+				gtag("js", new Date());
+				gtag("config", GA_MEASUREMENT_ID);
+			</script>
+		</>
+	)
+}
 
 {
 	// AdSense soft gate: controlled by PUBLIC_ADSENSE_ENABLED, not a manual

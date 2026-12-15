@@ -18,6 +18,11 @@ jobs:
       - run: npm ci
       - run: npm run check-content
       - run: npm run build
+        env:
+          PUBLIC_GA_MEASUREMENT_ID: ${{ vars.PUBLIC_GA_MEASUREMENT_ID }}
+          PUBLIC_ADSENSE_PUBLISHER_ID: ${{ vars.PUBLIC_ADSENSE_PUBLISHER_ID }}
+          PUBLIC_ADSENSE_ENABLED: ${{ vars.PUBLIC_ADSENSE_ENABLED }}
+          PUBLIC_SEARCH_CONSOLE_VERIFICATION: ${{ vars.PUBLIC_SEARCH_CONSOLE_VERIFICATION }}
 
       # TODO: fill in repo secrets once the VPS/deploy details are settled:
       #   VPS_HOST, VPS_USER, VPS_SSH_KEY, VPS_DEPLOY_PATH
