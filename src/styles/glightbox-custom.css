@@ -13,8 +13,26 @@
 	justify-content: center;
 }
 
-.glightbox-container .gslide-description {
-	max-width: 90%;
-	color: #ccc;
+/* Caption reads like a print label: title in the heading serif, quiet description. */
+.glightbox-clean .gslide-description {
+	background: transparent;
+}
+.glightbox-clean .gdesc-inner {
+	padding: 0.75rem 0 0;
+}
+.glightbox-clean .gslide-title {
+	font-family: var(--font-heading-1);
+	font-size: 1.125rem;
+	font-weight: 400;
+	color: #f5f5f5;
+	margin-bottom: 0.25rem;
+}
+.glightbox-clean .gslide-desc {
+	font-family: var(--font-sans);
 	font-size: 0.875rem;
+	color: #bdbdbd;
+}
+
+.goverlay {
+	background: rgba(0, 0, 0, 0.96);
 }

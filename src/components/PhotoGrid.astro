@@ -31,10 +31,11 @@ const lightboxImages = await Promise.all(
 		images.map((image, i) => (
 			<a
 				href={lightboxImages[i].src}
-				class="photo-item glightbox absolute transition-transform hover:scale-[1.02] hover:z-10"
+				class="photo-item glightbox absolute"
 				data-gallery="gallery1"
 				data-type="image"
-				data-glightbox={image.description ? `title: ${image.description}` : undefined}
+				data-title={image.title}
+				data-description={image.description || undefined}
 				data-nat-width={lightboxImages[i].attributes.width}
 				data-nat-height={lightboxImages[i].attributes.height}
 			>
@@ -47,7 +48,7 @@ const lightboxImages = await Promise.all(
 					loading={i < EAGER_COUNT ? 'eager' : 'lazy'}
 					decoding="async"
 					fetchpriority={i < EAGER_COUNT ? 'high' : 'auto'}
-					class="w-full h-full object-cover rounded-sm shadow-sm hover:shadow-lg transition-shadow"
+					class="h-full w-full object-cover transition-opacity duration-200 hover:opacity-90"
 					alt={image.title}
 				/>
 			</a>
