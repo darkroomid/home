@@ -4,6 +4,7 @@ import { Icon } from "astro-icon/components";
 // components
 import FooterLink from "@components/FooterLink.astro";
 import SiteLogo from "@components/SiteLogo.astro";
+import siteData from "@config/siteData";
 
 const today = new Date();
 ---
@@ -40,12 +41,12 @@ const today = new Date();
 		<!-- socials -->
 		<div class="text-primary-500 mt-8 flex justify-center gap-4">
 			
-			<a href="https://x.com/darkroomid__" target="_blank" rel="noopener noreferrer" class="flex size-11 items-center justify-center">
+			<a href={`https://x.com/${siteData.author.twitter}`} target="_blank" rel="noopener noreferrer" class="flex size-11 items-center justify-center">
 				<Icon name="socials/mdi-twitter" class="size-6 transition hover:opacity-80" />
 				<span class="sr-only">Twitter</span>
 			</a>
 
-            <a href="https://instagram.com/darkroomid__" target="_blank" rel="noopener noreferrer" class="flex size-11 items-center justify-center">
+            <a href={`https://instagram.com/${siteData.author.instagram}`} target="_blank" rel="noopener noreferrer" class="flex size-11 items-center justify-center">
 				<Icon name="socials/basil-instagram-solid" class="size-6 transition hover:opacity-80" />
 				<span class="sr-only">Instagram</span>
 			</a>

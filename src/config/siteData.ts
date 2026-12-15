@@ -6,7 +6,8 @@ export interface SiteDataProps {
 	author: {
 		name: string;
 		email: string;
-		twitter: string; // used for twitter cards when sharing a blog post on twitter
+		twitter: string; // X handle, without @. Used for twitter cards and links.
+		instagram: string; // Instagram handle, without @
 	};
 }
 
@@ -27,6 +28,7 @@ const siteData: SiteDataProps = {
 		name: "Andrea Ross",
 		email: "hi@darkroom.id",
 		twitter: "darkroomid__",
+		instagram: "darkroomid__",
 	},
 };
 
