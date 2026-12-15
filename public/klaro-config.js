@@ -8,8 +8,24 @@
 var klaroConfig = {
 	version: 1,
 	elementID: "klaro",
+	// Keys besides theme become CSS variables. Klaro paints panels with dark1 and
+	// their text with light1, so those hold the site's paper and ink. Allow and
+	// Decline share one colour so neither choice is pushed.
 	styling: {
-		theme: ["light", "top", "wide"],
+		theme: ["bottom", "right"],
+		"font-family": '"Work Sans Variable", system-ui, sans-serif',
+		"border-radius": "0",
+		"dark1": "#f5f5f5",
+		"light1": "#363636",
+		"light2": "#d9d9d9",
+		"light3": "#6b6b6b",
+		"dark2": "#363636",
+		"green1": "#363636",
+		"green2": "#363636",
+		"blue1": "#363636",
+		"blue2": "#363636",
+		"button-text-color": "#f5f5f5",
+		"box-shadow-color": "rgba(0, 0, 0, 0.12)",
 	},
 	mustConsent: false,
 	acceptAll: true,
@@ -70,6 +86,12 @@ var klaroConfig = {
 
 	translations: {
 		en: {
+			consentNotice: {
+				description: "Allow analytics and ad cookies? You can change your choice any time.",
+				learnMore: "Choose",
+			},
+			ok: "Allow",
+			decline: "Decline",
 			consentModal: {
 				title: "Your privacy choices",
 				description:
