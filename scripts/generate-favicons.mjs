@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// One-off/rerunnable generator for public/favicons/*. BaseHead.astro and
-// GalleryLayout.astro reference favicon-96x96.png, favicon.ico,
+// One-off/rerunnable generator for public/favicons/*. BaseHead.astro
+// references favicon-96x96.png, favicon.ico,
 // apple-touch-icon.png, and site.webmanifest.
 //
 // Source is a raster PNG (favicon-source.png, 1024x1024), not a vector — so

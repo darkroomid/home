@@ -46,36 +46,28 @@ interface LayoutBox {
 	forcedAspectRatio?: boolean;
 }
 
-export async function setupGallery() {
-	if (typeof document === 'undefined') return;
+let lightbox: ReturnType<typeof GLightbox> | undefined;
 
+function layoutGrid() {
 	const container = document.getElementById('photo-grid');
-	if (!container) {
-		console.error('Photo grid container not found.');
-		return;
-	}
+	if (!container) return;
 
 	const imageLinks = Array.from(container.querySelectorAll('.photo-item')) as HTMLElement[];
+	if (imageLinks.length === 0) return;
 
-	if (imageLinks.length === 0) {
-		console.warn('No images found inside the photo grid.');
-		return;
-	}
-
-	// Layout no longer waits for images to finish downloading — the natural
-	// aspect ratio of every photo is already known at build time (Astro's image()
-	// import gives width/height for free) and is passed through as data-nat-width
-	// / data-nat-height. Computing the grid from that means the layout — and the
-	// lazy-loaded images filling into it — appear immediately instead of the
-	// whole grid staying invisible until every photo (previously full
-	// camera-resolution files) had fully downloaded.
+	// Aspect ratios come from build-time data-nat-width/height, so layout never waits on downloads.
 	const layout = createLayoutFor(imageLinks, container);
-
 	applyImagesStyleBasedOnLayout(imageLinks, layout);
 	applyContainerStyleBasedOnLayout(container, layout);
+}
 
-	// Initialize GLightbox
-	GLightbox({
+function setupGallery() {
+	lightbox?.destroy();
+	lightbox = undefined;
+	if (!document.getElementById('photo-grid')) return;
+
+	layoutGrid();
+	lightbox = GLightbox({
 		selector: '.glightbox',
 		openEffect: 'zoom',
 		closeEffect: 'fade',
@@ -122,23 +114,14 @@ function applyContainerStyleBasedOnLayout(container: HTMLElement, layout: Justif
 	// Set container height
 	container.style.height = `${layout.containerHeight}px`;
 }
-// Run setupGallery once the page is loaded
-if (typeof window !== 'undefined') {
-	const debouncedSetup = debounce(setupGallery, 250);
+// astro:page-load fires on the first load and after every client-side navigation.
+document.addEventListener('astro:page-load', setupGallery);
+window.addEventListener('resize', debounce(layoutGrid, 250));
 
-	document.addEventListener('DOMContentLoaded', setupGallery);
-	window.addEventListener('resize', debouncedSetup);
-}
-
-// Debounce helper
-function debounce<T extends (...args: unknown[]) => unknown>(func: T, wait: number) {
+function debounce(func: () => void, wait: number) {
 	let timeout: ReturnType<typeof setTimeout>;
-	return function executedFunction(...args: Parameters<T>) {
-		const later = () => {
-			clearTimeout(timeout);
-			func(...args);
-		};
+	return () => {
 		clearTimeout(timeout);
-		timeout = setTimeout(later, wait);
+		timeout = setTimeout(func, wait);
 	};
 }
