@@ -32,6 +32,6 @@ const siteSchema = {
 <BaseLayout title={siteData.title} description={siteData.description} navStartStyle="white">
     <Hero />
     <LatestArticle />
+	<script is:inline type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
 </BaseLayout>
 
-<script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
