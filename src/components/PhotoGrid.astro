@@ -35,7 +35,7 @@ const lightboxImages = await Promise.all(
 				data-gallery="gallery1"
 				data-type="image"
 				data-title={image.title}
-				data-description={image.description || undefined}
+				data-description={`.photo-desc-${i}`}
 				data-nat-width={lightboxImages[i].attributes.width}
 				data-nat-height={lightboxImages[i].attributes.height}
 			>
@@ -55,6 +55,16 @@ const lightboxImages = await Promise.all(
 		))
 	}
 </section>
+
+<!-- GLightbox reads each caption body from these by selector; they stay hidden on the page. -->
+{
+	images.map((image, i) => (
+		<div class={`glightbox-desc photo-desc-${i}`}>
+			{image.description && <p>{image.description}</p>}
+			<p><a href={`/photos/${image.slug}`}>Photo details</a></p>
+		</div>
+	))
+}
 
 <script>
 	import '../scripts/photo-grid';

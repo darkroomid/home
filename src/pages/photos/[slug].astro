@@ -1,0 +1,115 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { Image, getImage } from "astro:assets";
+import { getCollections, getImages } from "@data/imageStore";
+import type { PhotoDetails } from "@data/galleryData";
+import siteData from "@config/siteData";
+
+export async function getStaticPaths() {
+	const photos = await getImages();
+	return photos.map((photo, i) => ({
+		params: { slug: photo.slug },
+		props: {
+			photo,
+			prev: photos[(i - 1 + photos.length) % photos.length],
+			next: photos[(i + 1) % photos.length],
+		},
+	}));
+}
+
+const { photo, prev, next } = Astro.props;
+
+const DETAIL_LABELS: [keyof PhotoDetails, string][] = [
+	["camera", "Camera"],
+	["lens", "Lens"],
+	["film", "Film"],
+	["location", "Location"],
+];
+const details = DETAIL_LABELS.flatMap(([key, label]) => {
+	const value = photo.details[key];
+	return value ? [{ label, value }] : [];
+});
+
+const collectionNames = new Map((await getCollections()).map((c) => [c.id, c.name]));
+const collections = photo.collections.flatMap((id) => {
+	const name = collectionNames.get(id);
+	return name ? [{ id, name }] : [];
+});
+
+const metaDescription =
+	photo.description ||
+	`${photo.title}, a photograph${photo.details.film ? ` on ${photo.details.film}` : ""} from the darkroom.id collections.`;
+
+const full = await getImage({ src: photo.src, width: 2000, format: "webp", quality: 82 });
+const imageSchema = {
+	"@context": "https://schema.org",
+	"@type": "ImageObject",
+	name: photo.title,
+	description: metaDescription,
+	contentUrl: new URL(full.src, Astro.site).toString(),
+	url: new URL(Astro.url.pathname, Astro.site).toString(),
+	creator: { "@type": "Person", name: siteData.author.name },
+	creditText: siteData.author.name,
+	copyrightNotice: `© ${siteData.author.name}`,
+	...(photo.details.location && { contentLocation: photo.details.location }),
+};
+---
+
+<BaseLayout title={photo.title} description={metaDescription} heroImage={photo.src}>
+	<article class="site-container pt-24 pb-8 md:pt-32">
+		<Image
+			src={photo.src}
+			alt={photo.title}
+			width={2000}
+			widths={[800, 1400, 2000]}
+			sizes="(min-width: 1200px) 1152px, 100vw"
+			format="webp"
+			quality={82}
+			loading="eager"
+			fetchpriority="high"
+			class="mx-auto h-auto max-h-[85svh] w-auto max-w-full"
+		/>
+
+		<div class="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
+			<div>
+				<h1 class="h1">{photo.title}</h1>
+				{photo.description && <p class="description mt-3 max-w-prose text-lg">{photo.description}</p>}
+				{
+					collections.length > 0 && (
+						<p class="description mt-4">
+							In{" "}
+							{collections.map((c, i) => (
+								<>
+									{i > 0 && (i === collections.length - 1 ? " and " : ", ")}
+									<a href={`/collections/${c.id}`} class="text-primary-700 underline-offset-4 hover:underline">
+										{c.name}
+									</a>
+								</>
+							))}
+						</p>
+					)
+				}
+			</div>
+
+			{
+				details.length > 0 && (
+					<dl class="grid grid-cols-[auto_1fr] content-start gap-x-6 gap-y-1">
+						{details.map((d) => (
+							<>
+								<dt class="description">{d.label}</dt>
+								<dd>{d.value}</dd>
+							</>
+						))}
+					</dl>
+				)
+			}
+		</div>
+
+		<nav aria-label="More photos" class="border-base-200 font-heading-1 mt-12 flex justify-between gap-4 border-t pt-6 text-lg">
+			<a href={`/photos/${prev.slug}`} rel="prev" class="hover:underline">&larr; {prev.title}</a>
+			<a href={`/photos/${next.slug}`} rel="next" class="text-right hover:underline">{next.title} &rarr;</a>
+		</nav>
+	</article>
+
+	<script is:inline type="application/ld+json" set:html={JSON.stringify(imageSchema)} />
+</BaseLayout>
