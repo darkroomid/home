@@ -72,6 +72,10 @@ const articles = defineCollection({
 				mediaRightsVerified: z.boolean().default(false),
 				// Keeps placeholder/template content out of the production build.
 				draft: z.boolean().default(true),
+				// Indonesian articles only (src/articles/id/): the English original's
+				// file name, without extension. Pairs the two pages for hreflang and
+				// the language switch link.
+				translationOf: z.string().optional(),
 			})
 			.superRefine((data, ctx) => {
 				if (data.media.length > 0 && !data.mediaRightsVerified) {

@@ -1,0 +1,16 @@
+---
+import { render } from "astro:content";
+import ArticleLayout from "@layouts/ArticleLayout.astro";
+import { articleStaticPaths } from "@/i18n";
+
+export async function getStaticPaths() {
+	return articleStaticPaths("id");
+}
+
+const { article, translation } = Astro.props;
+const { Content } = await render(article);
+---
+
+<ArticleLayout article={article} translation={translation}>
+	<Content />
+</ArticleLayout>

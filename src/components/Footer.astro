@@ -5,6 +5,11 @@ import { Icon } from "astro-icon/components";
 import FooterLink from "@components/FooterLink.astro";
 import SiteLogo from "@components/SiteLogo.astro";
 import siteData from "@config/siteData";
+import { getArticles } from "@/i18n";
+
+// Offer the other language only once it has something to read.
+const onIndonesian = Astro.url.pathname.startsWith("/id/");
+const hasIndonesian = (await getArticles("id")).length > 0;
 
 const today = new Date();
 ---
@@ -20,6 +25,8 @@ const today = new Date();
 				<li><FooterLink href="/privacy-policy">Privacy policy</FooterLink></li>
 				<li><FooterLink href="/disclosure">Disclosure</FooterLink></li>
 				<li><FooterLink href="/rss.xml">RSS</FooterLink></li>
+				{onIndonesian && <li lang="en"><FooterLink href="/journal">English</FooterLink></li>}
+				{!onIndonesian && hasIndonesian && <li lang="id"><FooterLink href="/id/journal">Bahasa Indonesia</FooterLink></li>}
 			</ul>
 		</nav>
 

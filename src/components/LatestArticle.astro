@@ -1,12 +1,10 @@
 ---
 // Shows the 5 most recent published articles on the homepage: the latest one
 // featured with an image, the next four below as text-only rows.
-import { getCollection } from "astro:content";
+import { articlePath, getArticles } from "@/i18n";
 import { Image } from "astro:assets";
 
-const articles = (await getCollection("articles", ({ data }) => !data.draft)).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const articles = await getArticles("en");
 const [latest, ...rest] = articles;
 const more = rest.slice(0, 4);
 ---
@@ -15,7 +13,7 @@ const more = rest.slice(0, 4);
 	latest && (
 		<section class="site-container py-8 md:py-12">
 			<h2 class="h2 mb-6">Latest from the journal</h2>
-			<a href={`/journal/${latest.id}`} class="group flex flex-col gap-6 md:flex-row">
+			<a href={articlePath(latest)} class="group flex flex-col gap-6 md:flex-row">
 				{latest.data.heroImage && (
 					<div class="aspect-video w-full overflow-hidden md:w-1/2">
 						<Image
@@ -43,7 +41,7 @@ const more = rest.slice(0, 4);
 			{more.length > 0 && (
 				<div class="mt-8 divide-y divide-base-200 border-t border-base-200">
 					{more.map((article) => (
-						<a href={`/journal/${article.id}`} class="group block py-4">
+						<a href={articlePath(article)} class="group block py-4">
 							<span class="text-primary-700 text-sm">
 								{article.data.contentCluster}
 							</span>

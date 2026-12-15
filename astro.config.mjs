@@ -6,6 +6,17 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import compress from "@playform/compress";
 import AutoImport from "astro-auto-import";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+
+// /id/journal is noindex until an Indonesian article is published, so keep it out
+// of the sitemap until then. Articles default to draft, so published means an
+// explicit `draft: false`.
+const indonesianDir = "src/articles/id";
+const hasIndonesianArticles =
+	existsSync(indonesianDir) &&
+	readdirSync(indonesianDir).some(
+		(f) => /\.mdx?$/.test(f) && /^draft:\s*false\s*$/m.test(readFileSync(`${indonesianDir}/${f}`, "utf8")),
+	);
 
 // https://astro.build/config
 export default defineConfig({
@@ -43,7 +54,7 @@ export default defineConfig({
 		// simultaneously telling crawlers not to index them, an inconsistent
 		// signal search engines don't love.
 		sitemap({
-			filter: (page) => !page.includes("/stores"),
+			filter: (page) => !page.includes("/stores") && (hasIndonesianArticles || !page.includes("/id/journal")),
 		}),
 		compress({
 			HTML: true,

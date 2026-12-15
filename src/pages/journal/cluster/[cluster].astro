@@ -1,20 +1,18 @@
 ---
 // One static page per cluster, keyed by slugify(cluster). See src/utils/slug.ts.
 import BaseLayout from "@layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
+import { articlePath, getArticles } from "@/i18n";
 import { Image } from "astro:assets";
 import { slugify } from "@/utils/slug";
 
 export async function getStaticPaths() {
-	const articles = await getCollection("articles", ({ data }) => !data.draft);
+	const articles = await getArticles("en");
 	const clusters = [...new Set(articles.map((a) => a.data.contentCluster))];
 	return clusters.map((cluster) => ({
 		params: { cluster: slugify(cluster) },
 		props: {
 			cluster,
-			articles: articles
-				.filter((a) => a.data.contentCluster === cluster)
-				.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()),
+			articles: articles.filter((a) => a.data.contentCluster === cluster),
 		},
 	}));
 }
@@ -35,7 +33,7 @@ const { cluster, articles } = Astro.props;
 		<div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
 			{
 				articles.map((article) => (
-					<a href={`/journal/${article.id}`} class="group block">
+					<a href={articlePath(article)} class="group block">
 						{article.data.heroImage && (
 							<div class="aspect-video w-full overflow-hidden">
 								<Image

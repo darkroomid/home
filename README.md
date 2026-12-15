@@ -53,6 +53,28 @@ npm run preview           # serve the production build locally
 npm run check-content    # content QA report
 ```
 
+## Writing in Bahasa Indonesia
+
+Put Indonesian articles in `src/articles/id/`. They publish at
+`/id/journal/<file-name>`, with Indonesian dates, labels and `lang="id"`, and
+never appear in the English journal, cluster pages, homepage or RSS feed.
+
+If the article translates an English one, name the original's file name
+(without extension) in `translationOf`:
+
+```yaml
+translationOf: pentax-km-review
+```
+
+Both pages then link to each other ("Read in English" and "Baca dalam Bahasa
+Indonesia") and tell search engines they are translations (`hreflang`). A
+`translationOf` that matches no published English article fails the build.
+An Indonesian article can also stand alone with no `translationOf`.
+
+`/id/journal` stays out of the sitemap and is marked noindex until the first
+Indonesian article has `draft: false`. The footer offers "Bahasa Indonesia"
+from then on. Indonesian interface text lives in `src/i18n.ts`.
+
 ## Photo pages and photo details
 
 Every photo in `src/gallery/gallery.yaml` gets its own page at
