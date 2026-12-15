@@ -10,7 +10,7 @@ const { href, newTab = false, ...rest } = Astro.props as Props;
 
 <a
 	href={href}
-	class="nav__link--base"
+	class="text-base-700 hover:text-base-950 transition-colors"
 	target={newTab ? "_blank" : undefined}
 	rel={newTab ? "noopener noreferrer" : undefined}
 	{...rest}
