@@ -51,6 +51,7 @@ npm run dev             # local dev server
 npm run build            # outputs to dist/
 npm run preview           # serve the production build locally
 npm run check-content    # content QA report
+node scripts/scrape-stores.mjs  # refresh /stores picks from Tokopedia (commit the JSON and images)
 ```
 
 ## Writing in Bahasa Indonesia

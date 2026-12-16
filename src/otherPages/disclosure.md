@@ -35,7 +35,9 @@ belong to their respective manufacturers. This is an independent site with no
 affiliation to or endorsement by any camera or lens manufacturer unless
 explicitly stated.
 
-## Prints and products
+## Store recommendations
 
-Items listed on the [Stores](/stores) page (when available) are sold directly by
-darkroom.id, separate from any AdSense advertising on this site.
+The [Store](/stores) page lists film and cameras sold by independent sellers on
+Tokopedia. darkroom.id does not sell them, and those links are not affiliate
+links. Product photos and prices on that page come from the sellers' Tokopedia
+listings, and prices may have changed since they were checked.

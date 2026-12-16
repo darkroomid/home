@@ -49,8 +49,8 @@ export default defineConfig({
 				],
 			},
 		}),
-		// Excludes pages that set noindex (currently just /stores, a "coming soon"
-		// placeholder) — without this, they'd be listed in the sitemap while
+		// Excludes pages that set noindex (currently just /stores, which lists other
+		// sellers' Tokopedia listings) — without this, they'd be listed in the sitemap while
 		// simultaneously telling crawlers not to index them, an inconsistent
 		// signal search engines don't love.
 		sitemap({

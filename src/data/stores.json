@@ -1,0 +1,320 @@
+{
+	"scrapedAt": "2026-12-16T19:03:34.651Z",
+	"source": "tokopedia",
+	"groups": [
+		{
+			"key": "film-35mm",
+			"title": "35mm film",
+			"blurb": "Colour and black-and-white rolls for any 35mm camera.",
+			"items": [
+				{
+					"id": "852339318",
+					"name": "KODAK Colour Plus Roll Film 35mm , iso 200 ~ 36exp",
+					"url": "https://www.tokopedia.com/megadata-cellindo/kodak-colour-plus-roll-film-35mm-iso-200-36exp",
+					"price": 190000,
+					"shop": "Megadata Cellindo",
+					"city": "Jakarta Barat",
+					"rating": 5,
+					"sold": 4000,
+					"image": "852339318.jpg"
+				},
+				{
+					"id": "12938511172",
+					"name": "Fujifilm 200 36 / Fuji 200 35mm Roll Film 36 Exposures Color Negative",
+					"url": "https://www.tokopedia.com/jakartacamera-912/fujifilm-200-36-fuji-200-35mm-roll-film-36-exposures-color-negative",
+					"price": 168000,
+					"shop": "JakartaCamera",
+					"city": "Jakarta Barat",
+					"rating": 5,
+					"sold": 500,
+					"image": "12938511172.jpg"
+				},
+				{
+					"id": "1210851000",
+					"name": "Roll Film Kodak Gold 200 35mm Color negative Film 36exp",
+					"url": "https://www.tokopedia.com/anakanalogsstore/roll-film-kodak-gold-200-35mm-color-negative-film-36exp-1731472810126771937",
+					"price": 217500,
+					"shop": "anakanalogs.store",
+					"city": "Jakarta Utara",
+					"rating": 5,
+					"sold": 500,
+					"image": "1210851000.jpg"
+				},
+				{
+					"id": "15142394613",
+					"name": "Kodak Gold 200 - Roll Film 35mm, ISO 200, 36exp",
+					"url": "https://www.tokopedia.com/soleil-film-store/film-kodak-gold-200-gold-8f2c8",
+					"price": 245000,
+					"shop": "Soleil Film Store",
+					"city": "Surabaya",
+					"rating": 5,
+					"sold": 500,
+					"image": "15142394613.jpg"
+				},
+				{
+					"id": "1445468839",
+					"name": "NEW Kodak GOLD / ColorPlus KCP Color Plus 36 200 Roll Film 35mm Analog",
+					"url": "https://www.tokopedia.com/vonnycorner/new-kodak-gold-colorplus-kcp-color-plus-36-200-roll-film-35mm-analog-kodak-colorplus",
+					"price": 235000,
+					"shop": "PawCornerFMN",
+					"city": "Denpasar",
+					"rating": 5,
+					"sold": 250,
+					"image": "1445468839.jpg"
+				},
+				{
+					"id": "1925616851",
+					"name": "Kodak Color Plus 35mm ISO 200 36 Exp Film Kualitas Tinggi untuk Hasil Foto Jernih dan Tepat Warna",
+					"url": "https://www.tokopedia.com/v-king/kodak-color-plus-35mm-iso-200-36-exp-film-kualitas-tinggi-untuk-hasil-foto-jernih-dan-tepat-warna-1729903153313121714",
+					"price": 190000,
+					"shop": "V-King Shop",
+					"city": "Jakarta Barat",
+					"rating": 5,
+					"sold": 250,
+					"image": "1925616851.jpg"
+				},
+				{
+					"id": "967903010",
+					"name": "Kodak Ektar 100 Film Negatif Warna 35mm ISO 100 C-41 Profesional dengan Kualitas Warna Ultra Cerah dan Detail Halus untuk Kamera Camera",
+					"url": "https://www.tokopedia.com/gottemall/kodak-ektar-100-film-negatif-warna-35mm-iso-100-c-41-profesional-dengan-kualitas-warna-ultra-cerah-dan-detail-halus-1731594948528997616",
+					"price": 315000,
+					"shop": "Gottemall Store",
+					"city": "Jakarta Barat",
+					"rating": 5,
+					"sold": 100,
+					"image": "967903010.jpg"
+				},
+				{
+					"id": "4295993990",
+					"name": "Roll Film Kamera KODAK GOLD 35mm iso 200",
+					"url": "https://www.tokopedia.com/palemedia/roll-film-kamera-kodak-gold-35mm-iso-200",
+					"price": 212000,
+					"shop": "Palemedia",
+					"city": "Jakarta Barat",
+					"rating": 5,
+					"sold": 100,
+					"image": "4295993990.jpg"
+				}
+			]
+		},
+		{
+			"key": "film-120",
+			"title": "120 film",
+			"blurb": "Medium format rolls for TLRs, folders and 6x6 or 6x7 cameras.",
+			"items": [
+				{
+					"id": "14079527343",
+					"name": "[120 Medium Format] Ilford HP5 Plus 400 - Roll Film 120, ISO 400",
+					"url": "https://www.tokopedia.com/soleil-film-store/120-format-ilford-hp5-plus-400-roll-film-120-iso-400",
+					"price": 245000,
+					"shop": "Soleil Film Store",
+					"city": "Surabaya",
+					"rating": 5,
+					"sold": 80,
+					"image": "14079527343.jpg"
+				},
+				{
+					"id": "1852511109",
+					"name": "Kodak Ektar 100 120 Pro Color Negative Film Fresh 1 roll",
+					"url": "https://www.tokopedia.com/takeshita-store/kodak-ektar-100-120-pro-color-negative-film-fresh-1-roll",
+					"price": 310000,
+					"shop": "Takeshita",
+					"city": "Jakarta Barat",
+					"rating": 5,
+					"sold": 60,
+					"image": "1852511109.jpg"
+				},
+				{
+					"id": "1856845772",
+					"name": "Kodak Professional Ektacolor Pro 400 120 / Portra - 1 pack 5 roll film medium format",
+					"url": "https://www.tokopedia.com/giugno/kodak-professional-portra-400-120-1-pack-5-roll-film-medium-format",
+					"price": 2089900,
+					"shop": "Giugno",
+					"city": "Bandung",
+					"rating": 5,
+					"sold": 50,
+					"image": "1856845772.jpg"
+				},
+				{
+					"id": "8470135237",
+					"name": "Kentmere 120 100 & 400 medium format | roll film analog jogja",
+					"url": "https://www.tokopedia.com/koyopasar/kentmere-120-100-400-medium-format-roll-film-analog-jogja-iso-100",
+					"price": 150000,
+					"shop": "koyopasar",
+					"city": "Yogyakarta",
+					"rating": 5,
+					"sold": 40,
+					"image": "8470135237.jpg"
+				},
+				{
+					"id": "702040197",
+					"name": "LOMOGRAPHY COLOR NEGATIVE ISO 50-200 ROLL FILM 120 MEDIUM FORMAT",
+					"url": "https://www.tokopedia.com/mlmfoto/lomography-color-negative-iso-50-200-roll-film-120-medium-format",
+					"price": 139000,
+					"shop": "MLMFOTO",
+					"city": "Jakarta Pusat",
+					"rating": 4.8,
+					"sold": 30,
+					"image": "702040197.jpg"
+				},
+				{
+					"id": "976446639",
+					"name": "Kodak Ektar 100 120 Pro Color Negative Film Fresh 1 roll",
+					"url": "https://www.tokopedia.com/megadata-cellindo/kodak-ektar-100-120-pro-color-negative-film-fresh-1-roll",
+					"price": 310000,
+					"shop": "Megadata Cellindo",
+					"city": "Jakarta Barat",
+					"rating": 5,
+					"sold": 10,
+					"image": "976446639.jpg"
+				},
+				{
+					"id": "4899032507",
+					"name": "Lomography Roll Film 120mm LomoChrome Purple 120 ISO 100–400",
+					"url": "https://www.tokopedia.com/instaxshop/lomography-roll-film-120mm-lomochrome-purple-120-iso-100-400",
+					"price": 336000,
+					"shop": "Instaxshop",
+					"city": "Bandung",
+					"rating": 5,
+					"sold": 4,
+					"image": "4899032507.jpg"
+				},
+				{
+					"id": "973430003",
+					"name": "Kodak Ektar 100 120 Pro Color Negative Film Fresh Single Roll",
+					"url": "https://www.tokopedia.com/gottemall/kodak-ektar-100-120-pro-color-negative-film-fresh-single-roll-1731594937517114608",
+					"price": 325000,
+					"shop": "Gottemall Store",
+					"city": "Jakarta Barat",
+					"rating": 5,
+					"sold": 3,
+					"image": "973430003.jpg"
+				}
+			]
+		},
+		{
+			"key": "slr",
+			"title": "35mm SLR cameras",
+			"blurb": "Manual and early autofocus SLRs, the usual way into shooting film.",
+			"items": [
+				{
+					"id": "11904340318",
+					"name": "KAMERA ANALOG SLR PENTAX",
+					"url": "https://www.tokopedia.com/romansamatasegar/kamera-analog-slr-pentax",
+					"price": 2600000,
+					"shop": "romansamatasegar",
+					"city": "Kab. Tangerang",
+					"rating": 5,
+					"sold": 4,
+					"image": "11904340318.jpg"
+				},
+				{
+					"id": "102965718260",
+					"name": "kamera Olympus OM-2 35mm single-lens reflex (SLR) film camera.  analog camera film",
+					"url": "https://www.tokopedia.com/vintageshop57/kamera-olympus-om-2-35mm-single-lens-reflex-slr-film-camera-analog-camera-film-1734274046956766661",
+					"price": 588000,
+					"shop": "VintageShop57",
+					"city": "Jakarta Pusat",
+					"rating": 5,
+					"sold": 1,
+					"image": "102965718260.jpg"
+				},
+				{
+					"id": "100725135193",
+					"name": "Kamera SLR analog vintage Fujica MPF105XN japan berfungsi normal camera photo film body only kamera manual slr fuji antik koleksi kamera lawas jadul vintage",
+					"url": "https://www.tokopedia.com/rachvintage/kamera-slr-analog-vintage-minolta-x-370n-japan-camera-photo-film-body-only-part-kamera-manual-antik-display-retro-klasik-pajangan-koleksi-kamera-lawas-jadul-vintage-1731871965077735396",
+					"price": 755000,
+					"shop": "Rach Vintage",
+					"city": "Kab. Bandung",
+					"rating": 5,
+					"sold": 1,
+					"image": "100725135193.jpg"
+				}
+			]
+		},
+		{
+			"key": "point-and-shoot",
+			"title": "Point-and-shoot cameras",
+			"blurb": "Compact film cameras you can carry every day.",
+			"items": [
+				{
+					"id": "5676245346",
+					"name": "Kamera Vibe 501F Camera analog 35mm Point And Shoot",
+					"url": "https://www.tokopedia.com/takeshita-store/kamera-vibe-501f-camera-analog-35mm-point-and-shoot-putih-kamera-saja",
+					"price": 560000,
+					"shop": "Takeshita",
+					"city": "Jakarta Barat",
+					"rating": 4.9,
+					"sold": 90,
+					"image": "5676245346.jpg"
+				},
+				{
+					"id": "2370008252",
+					"name": "Kodak Daylight Day Light 39 exp point and shoot Disposable Film Camera - kamera analog",
+					"url": "https://www.tokopedia.com/giugno/kodak-daylight-day-light-39-exp-point-and-shoot-disposable-film-camera-kamera-analog-1731891938568340969",
+					"price": 319900,
+					"shop": "Giugno",
+					"city": "Bandung",
+					"rating": 5,
+					"sold": 30,
+					"image": "2370008252.jpg"
+				},
+				{
+					"id": "102733704753",
+					"name": "KODAK SNAPIC A1 35mm Film Camera Pocket Kodak A 1 Kamera Analog Garansi Resmi",
+					"url": "https://www.tokopedia.com/jpckemang/kodak-snapic-a1-35mm-film-camera-pocket-kodak-a-1-kamera-analog-garansi-resmi-1733715426454177574",
+					"price": 2215000,
+					"shop": "JPC Kemang",
+					"city": "Jakarta Selatan",
+					"rating": 5,
+					"sold": 15,
+					"image": "102733704753.jpg"
+				},
+				{
+					"id": "11843198957",
+					"name": "Kamera Analog Point And Shoot Prima 35",
+					"url": "https://www.tokopedia.com/restosid/kamera-analog-point-and-shoot-prima-35",
+					"price": 120000,
+					"shop": "Restos",
+					"city": "Kab. Cirebon",
+					"rating": 5,
+					"sold": 10,
+					"image": "11843198957.jpg"
+				},
+				{
+					"id": "12034209590",
+					"name": "LOMOGRAPHY SIMPLE USE RELOADABLE Film Camera 400 / 27 Exposure Kamera Analog Film 35mm Compact Pocket Camera Garansi Resmi",
+					"url": "https://www.tokopedia.com/bursakameraprof/lomography-simple-use-black-white-400-film-camera-bisa-ganti-film",
+					"price": 408000,
+					"shop": "Bursa Kamera Profesional",
+					"city": "Jakarta Pusat",
+					"rating": 5,
+					"sold": 10,
+					"image": "12034209590.jpg"
+				},
+				{
+					"id": "11127964578",
+					"name": "Mint! Kamera Analog Point and Shoot PNS Nikon L35AF 2 dengan Date Back",
+					"url": "https://www.tokopedia.com/hangwibi/mint-kamera-analog-point-and-shoot-pns-nikon-l35af-2-dengan-date-back",
+					"price": 2750000,
+					"shop": "Stargolf",
+					"city": "Surabaya",
+					"rating": 5,
+					"sold": 6,
+					"image": "11127964578.jpg"
+				},
+				{
+					"id": "6812489379",
+					"name": "fujica m1 ma1 kamera pocket analog jadul 35mm",
+					"url": "https://www.tokopedia.com/subanalog/fujica-m1-ma1-kamera-pocket-analog-jadul-35mm-m1-only",
+					"price": 255000,
+					"shop": "SubAnalog",
+					"city": "Kab. Bojonegoro",
+					"rating": 5,
+					"sold": 5,
+					"image": "6812489379.jpg"
+				}
+			]
+		}
+	]
+}
