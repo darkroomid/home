@@ -13,13 +13,15 @@ export const slugOf = (article: Article): string => article.id.replace(/^id\//, 
 export const journalPath = (locale: Locale) => (locale === "en" ? "/journal" : "/id/journal");
 export const articlePath = (article: Article) => `${journalPath(localeOf(article))}/${slugOf(article)}`;
 
-/** Published articles in one locale, newest first. Every article list goes through this. */
+/** Published articles in one locale, newest first, then by id. Every article list goes through this. */
 export async function getArticles(locale: Locale): Promise<Article[]> {
 	const articles = await getCollection(
 		"articles",
 		(article) => !article.data.draft && localeOf(article) === locale,
 	);
-	return articles.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+	return articles.sort(
+		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id),
+	);
 }
 
 /**
