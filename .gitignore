@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+# deep-research output (local notes, not site content)
+reports/
+research_notes/
