@@ -1,0 +1,117 @@
+---
+// Homepage introduction to Disposable (disposable.darkroom.id), the event camera app.
+// The film strip mirrors the one on the app's front page: each frame is signed by
+// the guest who shot it, the way the app signs every photo in an album.
+import { Image } from "astro:assets";
+import cityscapeCouple from "@/gallery/analog/cityscape_couple.jpg";
+import crowOnChair from "@/gallery/analog/crow_on_chair.jpg";
+import pairOfBottle from "@/gallery/analog/pair_of_bottle.jpg";
+import mural from "@/gallery/analog/mural.jpg";
+import sakura from "@/gallery/analog/sakura.jpg";
+import lotus from "@/gallery/analog/lotus.jpg";
+import tired from "@/gallery/analog/tired.jpg";
+import sunriseAtStation from "@/gallery/analog/sunrise_at_station.jpg";
+import cats from "@/gallery/analog/cats.jpg";
+import mosque from "@/gallery/analog/mosque.jpg";
+
+const frames = [
+	{ photo: cityscapeCouple, frame: 4, guest: "Rina" },
+	{ photo: crowOnChair, frame: 5, guest: "Bayu" },
+	{ photo: pairOfBottle, frame: 6, guest: "Om Joko" },
+	{ photo: mural, frame: 7, guest: "Sekar" },
+	{ photo: sakura, frame: 8, guest: "Ana" },
+	{ photo: lotus, frame: 9, guest: "Tante Lina" },
+	{ photo: tired, frame: 10, guest: "Dimas" },
+	{ photo: sunriseAtStation, frame: 11, guest: "Putri" },
+	{ photo: cats, frame: 12, guest: "Raka" },
+	{ photo: mosque, frame: 13, guest: "Wulan" },
+];
+---
+
+<section class="overflow-hidden py-12 md:py-20">
+	<div class="site-container grid gap-4 md:grid-cols-[1fr_2fr] md:gap-12">
+		<h2 class="h2">Disposable</h2>
+		<div class="max-w-xl">
+			<p class="font-heading-1 text-xl md:text-2xl">One roll of film for everyone at your event.</p>
+			<p class="description mt-3 text-[1.0625rem] md:text-lg">
+				Guests scan a code and shoot on their own phones, no app. Nobody sees a photo until the
+				album develops. Then everyone gets the whole roll, each frame signed by the guest who took it.
+			</p>
+			<a
+				href="https://disposable.darkroom.id"
+				class="font-heading-1 decoration-base-900/40 hover:decoration-base-900 mt-6 inline-block text-lg underline underline-offset-[6px] transition-colors"
+				>Make a camera on Disposable</a
+			>
+		</div>
+	</div>
+
+	<a href="https://disposable.darkroom.id" class="film-strip" tabindex="-1" aria-hidden="true">
+		{
+			frames.map(({ photo, frame, guest }) => (
+				<figure class="film-frame">
+					<Image src={photo} alt="" width={480} widths={[240, 480]} sizes="15rem" format="webp" quality={75} loading="lazy" />
+					<figcaption>&#9656;{frame} {guest}</figcaption>
+				</figure>
+			))
+		}
+	</a>
+</section>
+
+<style>
+	.film-strip {
+		--film: #1d1b19;
+		--hole: repeating-linear-gradient(90deg, transparent 0 7px, var(--color-base-50) 7px 15px, transparent 15px 22px);
+		position: relative;
+		display: flex;
+		gap: 9px;
+		width: max-content;
+		margin-top: 3.5rem;
+		padding: 24px 9px 46px;
+		background: var(--film);
+		box-shadow: 0 10px 22px -12px rgb(0 0 0 / 0.55);
+		transform: rotate(-2deg) translateX(-3rem);
+	}
+
+	.film-strip::before,
+	.film-strip::after {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		height: 9px;
+		background: var(--hole);
+	}
+
+	.film-strip::before {
+		top: 8px;
+	}
+
+	.film-strip::after {
+		bottom: 8px;
+	}
+
+	.film-frame {
+		position: relative;
+		margin: 0;
+		width: clamp(9.5rem, 30vw, 15rem);
+	}
+
+	.film-frame :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
+
+	/* Edge printing: frame number and the guest who shot it. */
+	.film-frame figcaption {
+		position: absolute;
+		left: 0.2rem;
+		bottom: -1.25rem;
+		color: #d99a3b;
+		font: 600 0.62rem/1 var(--font-sans);
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+</style>
